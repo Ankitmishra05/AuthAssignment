@@ -1,0 +1,22 @@
+<p class="text-center m-4">day-4 works!</p>
+<div class="container">
+<h2 class="text-center mt-4 text-danger ">PRODUCT LIST</h2>
+
+<div class="card">
+<table class="table table-borderd table-striped">
+ <thead class="text-center">
+  <th>Id</th>
+  <th>Name</th>
+  <th>Price</th>
+ </thead>
+
+ <tbody class="text-center">
+  <tr *ngFor="let product of Products;let i = index">
+    <td>{{i+1}}</td>
+    <td>{{product.name}}</td>
+    <td>{{product.price|currency:'INR'}}</td>
+  </tr>
+ </tbody>
+</table>
+</div>
+</div>

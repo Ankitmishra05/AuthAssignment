@@ -1,0 +1,24 @@
+<p class="text-center m-4">day-2 works!</p>
+<div class="container d-flex justify-content-center align-items-center my-5">
+  <div class="card counter-card shadow-lg">
+    <div class="card-body text-center">
+      <h5 class="card-title mb-3">Counter App</h5>
+
+      <h1 class="display-4 fw-bold text-primary">
+        {{ count }}
+      </h1>
+
+      <div class="d-flex justify-content-center gap-2 mt-4">
+        <button class="btn btn-success px-4" (click)="increment()">
+          + Increment
+        </button>
+
+        <button class="btn btn-warning px-4" (click)="decrement()">
+          − Decrement
+        </button>
+
+        <button class="btn btn-danger px-4" (click)="reset()">Reset</button>
+      </div>
+    </div>
+  </div>
+</div>

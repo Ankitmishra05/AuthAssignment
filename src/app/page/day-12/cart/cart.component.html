@@ -1,0 +1,59 @@
+<div class="container my-5">
+  <h2 class="mb-4 fw-bold">🛒 Your Cart</h2>
+
+  <div *ngIf="cartstore.cartitam().length === 0" class="empty-cart">
+    Your cart is empty !
+  </div>
+
+  <div class="row" *ngIf="cartstore.cartitam().length > 0">
+
+    <div class="col-lg-8">
+      <div class="cart-item" *ngFor="let p of cartstore.cartitam()">
+        <img [src]="p.image" [alt]="p.name" />
+
+        <div class="item-details">
+          <h6>{{ p.name }}</h6>
+          <p class="price">₹ {{ p.price }}</p>
+
+          <div class="qty-control">
+            <button (click)="cartstore.decreaseQty(p.id)">−</button>
+            <span>{{ p.quantity }}</span>
+            <button (click)="cartstore.increaseQty(p.id)">+</button>
+          </div>
+        </div>
+
+        <div class="item-total">
+          <p>₹ {{ p.price * p.quantity }}</p>
+          <button class="remove" (click)="cartstore.removeItem(p.id)">
+            Remove
+          </button>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="col-lg-4">
+      <div class="summary-card">
+        <h5>Price Details</h5>
+        <hr />
+
+        <div class="summary-row">
+          <span>Total Items</span>
+          <span>{{ cartstore.totalitam() }}</span>
+        </div>
+
+        <div class="summary-row">
+          <span>Total Price</span>
+          <span>₹ {{ cartstore.totalprice() }}</span>
+        </div>
+
+        <hr />
+        <button class="checkout-btn">Proceed to Checkout</button>
+        <button class="clear-btn" (click)="cartstore.clearCart()">
+          Clear Cart
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+

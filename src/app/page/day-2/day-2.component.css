@@ -1,0 +1,10 @@
+.counter-card {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 15px;
+}
+
+.card-title {
+  font-weight: 600;
+  color: #555;
+}

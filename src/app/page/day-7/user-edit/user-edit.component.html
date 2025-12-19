@@ -1,0 +1,9 @@
+<form [formGroup]="userForm" (ngSubmit)="updateUser()">
+
+  <input class="form-control" formControlName="Fname">
+  <input class="form-control" formControlName="Lname">
+  <input type="number" class="form-control" formControlName="Age">
+  <input type="email" class="form-control" formControlName="Email">
+
+  <button type="submit" class="btn btn-success">Update</button>
+</form>
